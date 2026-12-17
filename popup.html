@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReadBeforeAccept</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="brand">
+      <img src="icons/icon48.png" alt="" width="34" height="34">
+      <div>
+        <h1>ReadBeforeAccept</h1>
+        <p class="tagline">Understand the fine print before you agree.</p>
+      </div>
+    </header>
+
+    <button id="scanButton" class="scan-button" type="button">
+      <span aria-hidden="true">⌕</span> Scan this page
+    </button>
+    <p id="status" class="status" role="status" aria-live="polite">
+      Open a terms or privacy page, then scan it.
+    </p>
+
+    <section id="results" class="results" hidden aria-live="polite">
+      <div class="summary">
+        <div>
+          <p class="eyebrow">PAGE REVIEW</p>
+          <h2 id="riskLevel">Not scanned</h2>
+          <p id="riskSummary" class="summary-copy"></p>
+        </div>
+        <div id="riskIcon" class="risk-icon" aria-hidden="true">—</div>
+      </div>
+      <div id="flags" class="flags"></div>
+    </section>
+
+    <footer>
+      <p><strong>Important:</strong> This is an automated keyword-based review, not legal advice. It may miss clauses or flag wording without full context. Read the original terms before deciding.</p>
+      <p class="privacy-note">Your page text is scanned locally in this browser. Nothing is sent to a server.</p>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
